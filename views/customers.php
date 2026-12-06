@@ -152,11 +152,11 @@ ob_start();
                                         Edit
                                     </a>
 
-                                    <a href="<?= BASE_URL ?>customercontroller/delete/<?= urlencode($customer['fld_customer_num']) ?>"
-                                       class="btn btn-danger btn-sm"
-                                       onclick="return confirm('Are you sure you want to delete this customer?')">
-                                        Delete
-                                    </a>
+                                    <form action="<?= BASE_URL ?>customercontroller/delete/<?= rawurlencode($customer['fld_customer_num']) ?>"
+                                          method="post" class="d-inline"
+                                          onsubmit="return confirm('Are you sure you want to delete this customer?')">
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

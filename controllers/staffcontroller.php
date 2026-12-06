@@ -1,65 +1,72 @@
-
 <?php
+require_once __DIR__ . '/../core/controller.php';
 
 class StaffController extends Controller
 {
-    private $model;
+    private $staffModel;
 
     public function __construct()
     {
-        $this->model = $this->model("staffmodel");
+        $this->staffModel = $this->model('staffmodel');
     }
 
-    // Display staff list
-    public function index()
+    public function index(): void
     {
-        $staffs = $this->model->readAll();
-
-        $this->view("staffs", [
-            "staffs" => $staffs
+        $this->view('staffs', [
+            'staffs' => $this->staffModel->readAll(),
+            'astaff' => null
         ]);
     }
 
-    // Create staff
-    public function save()
+    public function save(): void
     {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->model->create($_POST);
-        }
-
-        header("Location: " . BASE_URL . "staffcontroller");
-        exit;
+        $this->requirePost();
+        $this->staffModel->create($_POST);
+        $this->go('staffcontroller/index');
     }
 
-    // Edit staff
-    public function edit($id)
+    public function edit(string $id): void
     {
-        $staff = $this->model->readById($id);
-        $staffs = $this->model->readAll();
-
-        $this->view("staffs", [
-            "astaff" => $staff,
-            "staffs" => $staffs
+        $staff = $this->staffModel->readById($id);
+        if (!$staff) {
+            http_response_code(404);
+            exit('Staff not found.');
+        }
+        $this->view('staffs', [
+            'astaff' => $staff,
+            'staffs' => $this->staffModel->readAll()
         ]);
     }
 
-    // Update staff
-    public function update()
+    public function update(): void
     {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->model->update($_POST);
+        $this->requirePost();
+        if (empty($_POST['original_staff_num'])) {
+            http_response_code(400);
+            exit('Original Staff ID is missing.');
         }
-
-        header("Location: " . BASE_URL . "staffcontroller");
-        exit;
+        $this->staffModel->update($_POST);
+        $this->go('staffcontroller/index');
     }
 
-    // Delete staff
-    public function delete($id)
+    public function delete(string $id): void
     {
-        $this->model->delete($id);
+        $this->requirePost();
+        $this->staffModel->delete($id);
+        $this->go('staffcontroller/index');
+    }
 
-        header("Location: " . BASE_URL . "staffcontroller");
+    private function requirePost(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            exit('Method not allowed.');
+        }
+    }
+
+    private function go(string $route): void
+    {
+        header('Location: ' . BASE_URL . $route);
         exit;
     }
 }

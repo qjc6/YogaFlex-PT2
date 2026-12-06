@@ -220,14 +220,15 @@ function staffField($staff, $field)
                                         <i class="bi bi-pencil"></i>
                                     </a>
 
-                                    <a
-                                        href="<?= BASE_URL ?>staffcontroller/delete/<?= urlencode($item['fld_staff_num']) ?>"
-                                        class="btn btn-sm btn-danger"
-                                        title="Delete"
-                                        onclick="return confirm('Are you sure you want to delete this staff member?')"
+                                    <form
+                                        action="<?= BASE_URL ?>staffcontroller/delete/<?= rawurlencode($item['fld_staff_num']) ?>"
+                                        method="post" class="d-inline"
+                                        onsubmit="return confirm('Are you sure you want to delete this staff member?')"
                                     >
-                                        <i class="bi bi-trash"></i>
-                                    </a>
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
 

@@ -13,49 +13,40 @@ ob_start();
             <div class="col-md-7">
                 <h3>Move Freely. Feel Confident.</h3>
                 <p>Discover comfortable, flexible and stylish yoga leggings designed to support every movement. Manage your products, customers, staff and orders in one place.</p>
-                <a href="products.php" class="btn btn-primary"><i class="bi bi-bag me-1"></i>Manage Products</a>
+                <a href="<?= BASE_URL ?>productcontroller/index" class="btn btn-primary">
+                    <i class="bi bi-bag me-1"></i>Manage Products
+                </a>
             </div>
             <div class="col-md-5">
-                <img src="https://images.unsplash.com/photo-1506629905607-d9a7a7e3d8e4?auto=format&fit=crop&w=900&q=80" class="img-fluid rounded" alt="Activewear yoga leggings">
+                <img src="https://images.unsplash.com/photo-1506629905607-d9a7a7e3d8e4?auto=format&fit=crop&w=900&q=80"
+                     class="img-fluid rounded" alt="Activewear yoga leggings">
             </div>
         </div>
     </div>
 </div>
 <div class="row g-3">
+    <?php
+    $cards = [
+        ['Products','Yoga leggings collection','productcontroller/index','bi-bag'],
+        ['Customers','Customer information','customercontroller/index','bi-people'],
+        ['Staffs','Staff information','staffcontroller/index','bi-person-badge'],
+        ['Orders','Customer purchases','ordercontroller/index','bi-cart']
+    ];
+    foreach ($cards as [$title,$desc,$route,$icon]):
+    ?>
     <div class="col-md-3">
-        <div class="card shadow-sm">
-            <div class="card-body"><i class="bi bi-bag fs-2 text-primary"></i>
-                <h5 class="mt-2">Products</h5>
-                <p class="text-muted mb-2">Yoga leggings collection</p><a href="products.php">View Products</a>
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <i class="bi <?= htmlspecialchars($icon) ?> fs-2 text-primary"></i>
+                <h5 class="mt-2"><?= htmlspecialchars($title) ?></h5>
+                <p class="text-muted mb-2"><?= htmlspecialchars($desc) ?></p>
+                <a href="<?= BASE_URL . $route ?>">View <?= htmlspecialchars($title) ?></a>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm">
-            <div class="card-body"><i class="bi bi-people fs-2 text-primary"></i>
-                <h5 class="mt-2">Customers</h5>
-                <p class="text-muted mb-2">Customer information</p><a href="customers.php">View Customers</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm">
-            <div class="card-body"><i class="bi bi-person-badge fs-2 text-primary"></i>
-                <h5 class="mt-2">Staffs</h5>
-                <p class="text-muted mb-2">Staff information</p><a href="staffs.php">View Staffs</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card shadow-sm">
-            <div class="card-body"><i class="bi bi-cart fs-2 text-primary"></i>
-                <h5 class="mt-2">Orders</h5>
-                <p class="text-muted mb-2">Customer purchases</p><a href="orders.php">View Orders</a>
-            </div>
-        </div>
-    </div>
+    <?php endforeach; ?>
 </div>
 <?php
 $content = ob_get_clean();
-require_once 'layout.php';
+require __DIR__ . '/layout.php';
 ?>
